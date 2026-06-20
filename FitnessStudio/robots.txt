@@ -1,0 +1,6 @@
+# robots.txt for Fitness Studio - Mandir Road, Gola UP
+User-agent: *
+Allow: /
+
+# Sitemaps Coordinate
+Sitemap: https://gola-fitness-studio.com/sitemap.xml

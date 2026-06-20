@@ -1,0 +1,6 @@
+{
+  "name": "Fitness Studio",
+  "description": "Premium fitness center and gym in Gola Gokaran Nath, Uttar Pradesh. Transforming lives with state-of-the-art facilities and elite training.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Tiers | Fitness Studio Gola</title>
+    <meta name="description" content="View transparent subscription options at Gola's elite fitness landmark. Options include monthly basic, 3-months, and yearly VIP platinum slots.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        section { padding: 90px 0; }
+        .inner-banner { padding: 120px 0 60px 0; bg-color: #070707; text-align: center; border-b: 1px solid #141414; }
+        .inner-banner h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .plan-price { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #fff; margin: 15px 0; }
+        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.8rem; border-t: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+        .feature-list li::before { content: "✔  "; color: var(--color-gold); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">
+                    <h4>FITNESS</h4>
+                    <span>Studio</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="membership.html" class="active">Plans</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="index.html#trial" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.72rem;">Book Trial</a>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="inner-banner">
+        <div class="container">
+            <h1>MEMBERSHIP <span class="text-gradient">TIERS</span></h1>
+            <p style="color: var(--color-gray); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;">TRANSPARENT SUBSCRIPTIONS - NO OVERCHARGES</p>
+        </div>
+    </div>
+
+    <!-- Pricing Grid -->
+    <section class="container">
+        <div class="grid-3">
+            
+            <!-- Basic -->
+            <div class="premium-card scroll-reveal anim-zoom" style="padding: 35px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size:1.2rem; margin-bottom: 5px;">BASIC PLAN</h3>
+                    <p style="font-size: 0.72rem; italic: true;">Perfect for general weights lifters.</p>
+                    <div class="plan-price">₹1,200 <span style="font-size:0.75rem; font-family: var(--font-mono); color: var(--color-gray-dark);">/ month</span></div>
+                    <ul class="feature-list">
+                        <li>Access to Weights arena slot</li>
+                        <li>Standard Cardio treadmills</li>
+                        <li>Free lockers and changing area</li>
+                        <li>Free Filtered Mineral water</li>
+                    </ul>
+                </div>
+                <a href="index.html#trial" class="btn btn-secondary" style="margin-top: 35px;">Select Basic</a>
+            </div>
+
+            <!-- Standard -->
+            <div class="premium-card scroll-reveal anim-zoom" style="padding: 35px; border-color: var(--color-gold); background: rgba(26,26,26,0.2); display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                <div style="position: absolute; top: -12px; right: 20px; background: var(--color-gold); padding: 4px 12px; border-radius: 20px; font-size:0.55rem; font-family:var(--font-mono); font-weight:700; color:#000; text-transform: uppercase;">Most Popular</div>
+                <div>
+                    <h3 style="font-size:1.2rem; margin-bottom: 5px; color: var(--color-gold-light);">STANDARD MATRIX</h3>
+                    <p style="font-size: 0.72rem; italic: true;">Best for deliberate physique changes.</p>
+                    <div class="plan-price">₹2,500 <span style="font-size:0.75rem; font-family: var(--font-mono); color: var(--color-gray-dark);">/ 3 months</span></div>
+                    <ul class="feature-list">
+                        <li>Everything in Basic Plan segment</li>
+                        <li>Full CrossFit Zone and gymnastics rings</li>
+                        <li>1 Personal coaching guidance consult</li>
+                        <li>Twice monthly Steam Bath Recovery</li>
+                        <li>Access to ladies specialized slot times</li>
+                    </ul>
+                </div>
+                <a href="index.html#trial" class="btn btn-primary" style="margin-top: 35px;">Choose Standard</a>
+            </div>
+
+            <!-- Premium -->
+            <div class="premium-card scroll-reveal anim-zoom" style="padding: 35px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size:1.2rem; margin-bottom: 5px;">VIP ELITE GOLD</h3>
+                    <p style="font-size: 0.72rem; italic: true;">Ultimate personalized lifestyle plan.</p>
+                    <div class="plan-price">₹8,000 <span style="font-size:0.75rem; font-family: var(--font-mono); color: var(--color-gray-dark);">/ annual</span></div>
+                    <ul class="feature-list">
+                        <li>Everything in Standard plan package</li>
+                        <li>Unlimited Steam Bath recoveries</li>
+                        <li>All access CrossFit, Yoga and Zumba</li>
+                        <li>Priority WhatsApp booking assistance</li>
+                        <li>10% Discount on health nutrition supplements</li>
+                    </ul>
+                </div>
+                <a href="index.html#trial" class="btn btn-secondary" style="margin-top: 35px;">Select Elite Gold</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #030303; border-t: 1px solid #1a1a1a; padding: 60px 0 30px 0; margin-top: 100px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--color-gray-dark);">
+            <span>© 2026 Fitness Studio Gola. All Rights Reserved.</span>
+            <a href="index.html" style="color: var(--color-gold);">Back to Homepage Hub</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>

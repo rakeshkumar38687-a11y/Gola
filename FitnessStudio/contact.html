@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Fitness Studio Gola</title>
+    <meta name="description" content="Reach our support desk at Trilok Giri, Mandir Road, Gola UP. Get instant physical directions, call our front office, or book your membership passes.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        section { padding: 90px 0; }
+        .inner-banner { padding: 120px 0 60px 0; bg-color: #070707; text-align: center; border-b: 1px solid #141414; }
+        .inner-banner h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .map-frame { border-radius: 16px; overflow: hidden; height:100%; min-height:350px; border:1px solid var(--color-stone); }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">
+                    <h4>FITNESS</h4>
+                    <span>Studio</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="membership.html">Plans</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+            <a href="index.html#trial" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.72rem;">Book Trial</a>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="inner-banner">
+        <div class="container">
+            <h1>CONTACT <span class="text-gradient">US</span></h1>
+            <p style="color: var(--color-gray); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;">LOCATIONAL MAPS & PRIORITY HOTLINES</p>
+        </div>
+    </div>
+
+    <!-- Main Contact & Map Section -->
+    <section class="container">
+        <div class="grid-2">
+            
+            <div class="premium-card scroll-reveal anim-left" style="padding: 40px;">
+                <h3 style="margin-bottom: 25px; font-size: 1.25rem;">DISPATCH A MESSAGE</h3>
+                <div id="contact-success-banner" style="display:none; padding:15px; border-radius:8px; background:rgba(193,143,47,0.1); color:#fff; border:1px solid var(--color-gold); font-size:0.8rem; margin-bottom:15px;"></div>
+                
+                <form id="static-contact-form" style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="text" required placeholder="Full Name" style="background: var(--color-black); border:1px solid var(--color-stone); font-size:0.75rem; padding:14px; border-radius:8px; color:#fff; width:100%; outline:none;" onfocus="this.style.borderColor='var(--color-gold)'">
+                    <input type="email" required placeholder="Email Address" style="background: var(--color-black); border:1px solid var(--color-stone); font-size:0.75rem; padding:14px; border-radius:8px; color:#fff; width:100%; outline:none;">
+                    <input type="tel" placeholder="Phone (Optional)" style="background: var(--color-black); border:1px solid var(--color-stone); font-size:0.75rem; padding:14px; border-radius:8px; color:#fff; width:100%; outline:none;">
+                    <textarea required placeholder="Write your inquiry here..." rows="5" style="background: var(--color-black); border:1px solid var(--color-stone); font-size:0.75rem; padding:14px; border-radius:8px; color:#fff; width:100%; outline:none; font-family:var(--font-sans);"></textarea>
+                    
+                    <button type="submit" class="btn btn-primary" style="margin-top:10px;">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Map side -->
+            <div class="scroll-reveal anim-right">
+                <div class="map-frame">
+                    <iframe title="Static Location Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.3496030994344!2d80.27419137617937!3d28.07593257597143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399f57c6b44ab2cf%3A0xc6cb5a64b9b4f00!2sGola%20Gokaran%20Nath%2C%20Uttar%20Pradesh%20262802!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #030303; border-t: 1px solid #1a1a1a; padding: 60px 0 30px 0; margin-top: 100px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--color-gray-dark);">
+            <span>© 2026 Fitness Studio Gola. All Rights Reserved.</span>
+            <a href="index.html" style="color: var(--color-gold);">Back to Homepage Hub</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Article | Fitness Studio Gola</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .article-container { max-width:760px; margin: 120px auto 100px auto; padding: 0 20px; }
+        .post-label { font-family:var(--font-mono); font-size:0.65rem; color:var(--color-gold); text-transform:uppercase; margin-bottom:15px; display:block; }
+        .article-title { font-size:2.5rem; line-height:1.2; margin-bottom:20px; }
+        .author-box { display:flex; align-items:center; gap:12px; border-y:1px solid var(--color-stone); padding:15px 0; margin-bottom:40px; }
+        .author-avatar { width:40px; height:40px; border-radius:50%; background:#222; overflow:hidden; }
+        .author-avatar img { width:100%; height:100%; object-fit:cover; }
+        .article-body { font-size:0.92rem; line-height:1.8; color:#d4d4d4; }
+        .article-body h3 { font-size:1.3rem; margin:35px 0 15px 0; color:#fff; text-transform: none; }
+        .article-body p { font-size:0.92rem; color:#d4d4d4; margin-bottom:20px; line-height: 1.8; }
+        .article-body ul { margin-bottom:20px; padding-left:20px; }
+        .article-body li { margin-bottom:10px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">
+                    <h4>FITNESS</h4>
+                    <span>Studio</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="membership.html">Plans</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="index.html#trial" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.72rem;">Book Trial</a>
+        </div>
+    </header>
+
+    <!-- Dynamic Reading Screen -->
+    <div class="article-container scroll-reveal anim-fade">
+        <span class="post-label" id="blog-badge">Sports science</span>
+        <h1 class="article-title" id="blog-title">Loading Article...</h1>
+        
+        <div class="author-box">
+            <div class="author-avatar">
+                <img id="blog-author-img" src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&q=80&w=100" alt="Author">
+            </div>
+            <div>
+                <span style="font-weight:700; font-size:0.8rem; display:block; color:#fff;" id="blog-author-name">Vikram Rathore</span>
+                <span style="font-size:0.65rem; color:var(--color-gray);" id="blog-author-role">Strength Coach</span>
+            </div>
+        </div>
+
+        <img id="blog-main-img" src="" alt="Main visual" style="width:100%; border-radius:12px; margin-bottom:40px; display:block; border:1px solid var(--color-stone);">
+
+        <div class="article-body" id="blog-content">
+            <!-- Rendered Dynamically -->
+        </div>
+
+        <div style="margin-top:60px; border-t:1px solid #1a1a1a; padding-top:30px; text-align:center;">
+            <a href="blog.html" class="btn btn-secondary">← Back To All Articles</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #030303; border-t: 1px solid #1a1a1a; padding: 60px 0 30px 0; margin-top: 100px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--color-gray-dark);">
+            <span>© 2026 Fitness Studio Gola. All Rights Reserved.</span>
+            <a href="index.html" style="color: var(--color-gold);">Back to Homepage Hub</a>
+        </div>
+    </footer>
+
+    <!-- JS database parser for static pages -->
+    <script>
+        const articles = {
+            '1': {
+                title: "5 Crucial Powerbuilding Exercises for Mass",
+                category: "Workout",
+                author: "Vikram Rathore",
+                img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=800",
+                authorImg: "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&q=80&w=100",
+                role: "Strength Coach & Lead Trainer",
+                html: `
+                    <p>Powerbuilding represents the ideal golden compromise between raw mechanical barbell power output and clean, visual muscle fiber density. If you reside in Gola and want to maximize your athletic output, stop focusing solely on pumping lightweight cable machines.</p>
+                    
+                    <h3>1. The Barbell Squat (High Bar Emphasis)</h3>
+                    <p>The foundational king of athletic output. High-bar placement forces deep quadriceps activation, core rigidity, and posterior hip loading. Keep your feet spread at shoulder-width, toes angled 15 degrees outwards, and descend until thighs break parallel.</p>
+                    
+                    <h3>2. The Conventional Deadlift</h3>
+                    <p>No auxiliary exercise matches the pure endocrine response triggered by pulling heavy loads from the floor floor. Focus heavily on chest extension and latching your latissimus dorsi prior to pulling. This builds thick, dense paraspinal systems.</p>
+                    
+                    <h3>3. Overhead Dumbbell Shoulder Press</h3>
+                    <p>A pristine metric of genuine structural shoulder health. Pressing dumbbells vertically isolates anterior deltoids and forces deep core integration, protecting your back from unwanted hyperextension injury.</p>
+                `
+            },
+            '2': {
+                title: "Fat Loss Blueprint: Calorie Deficit Over Cardio",
+                category: "Diet",
+                author: "Pooja Saxena",
+                img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=800",
+                authorImg: "https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&q=80&w=100",
+                role: "Functional Health Specialist",
+                html: `
+                    <p>A common, major mistake made by new gym registrants is stepping onto cardiovascular treadmills and jogging at a constant speed for hours on end, only to counter their caloric loss with immediate high-sodium foods afterwards.</p>
+                    
+                    <h3>Why Cardio Alone Fails Visceral Fat Loss</h3>
+                    <p>The human metabolic engine is highly adaptive. Running at the exact same pace daily prompts the body to optimize energy usage, eventually burning fewer calories for the same segment effort. Meanwhile, appetite spikes, triggering metabolic over-compensation.</p>
+                    
+                    <h3>The Caloric Deficit Formula</h3>
+                    <p>To drop fat consistently, you must maintain a daily deficit of 300 to 500 calories below your Total Daily Energy Expenditure (TDEE). Prioritize high protein ratios (1.6g to 2g per kilogram of target weight) to protect existing muscle mass during the fat drop.</p>
+                    
+                    <h3>Incorporate Resistance Training</h3>
+                    <p>Lifting heavy dumbbells triggers deep cellular remodeling. Muscles demand immense passive recovery energy, keeping your metabolic rate elevated for up to 36 hours post-workout compared to cardiorespiratories.</p>
+                `
+            },
+            '3': {
+                title: "Supplement Truths: What Actually Works?",
+                category: "Nutrients",
+                author: "Rahul Verma",
+                img: "https://images.unsplash.com/photo-1578762560072-0c694191527c?auto=format&fit=crop&q=80&w=800",
+                authorImg: "https://images.unsplash.com/photo-1605296867304-46d5465a25f1?auto=format&fit=crop&q=80&w=100",
+                role: "Calisthenics & CrossFit Coach",
+                html: `
+                    <p>Walking into a fitness nutrition store can feel highly disorienting. Commercial brands advertise thousands of multi-colored bottles claiming to burn abdominal fat cells overnight. Here is the actual scientific audit of sports supplementation.</p>
+                    
+                    <h3>The Gold Tier: Creatine Monohydrate</h3>
+                    <p>The most heavily researched fitness molecule on earth. Daily supplementation of 3g to 5g of pure Monohydrate saturates skeletal phosphocreatine reserves, directly aiding rapid ATP regeneration in heavy lifting segments.</p>
+                    
+                    <h3>High Quality Whey Isolate</h3>
+                    <p>Whey is not a synthetic chemical compound; it is a bio-available dairy byproduct. It provides a full, concentrated spectrum of essential animo acids (high in Leucine), facilitating muscle recovery immediately after progressive workouts.</p>
+                    
+                    <h3>Discard Overpriced "Fat Burners"</h3>
+                    <p>Most commercial fat burners are simply overpriced caffeine extract mixtures that raise heart rates without directly accelerating abdominal adipose oxidation. Maintain a solid dietary deficit and prioritize deep sleep cycles instead.</p>
+                `
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id') || '1';
+            const post = articles[id];
+
+            if (post) {
+                document.title = `${post.title} | Fitness Studio Blog`;
+                document.getElementById('blog-badge').textContent = post.category;
+                document.getElementById('blog-title').textContent = post.title;
+                document.getElementById('blog-author-img').src = post.authorImg;
+                document.getElementById('blog-author-name').textContent = post.author;
+                document.getElementById('blog-author-role').textContent = post.role;
+                document.getElementById('blog-main-img').src = post.img;
+                document.getElementById('blog-content').innerHTML = post.html;
+            }
+        });
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>

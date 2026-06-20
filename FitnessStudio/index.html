@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Primary SEO Meta Tags -->
+    <title>Fitness Studio | Premium Fitness Gym Gola Gokaran Nath, Uttar Pradesh</title>
+    <meta name="description" content="Unlock elite strength conditioning, CrossFit arena, modern cardiovascular machines, and secure ladies slots at Gola's premium gym. ⭐ 4.9 Rating (44+ Google reviews).">
+    <meta name="keywords" content="Gym in Gola, Gola Gokaran Nath gym, Fitness center Lakhimpur, Ladies batch gym, CrossFit Uttar Pradesh, Premium structural trainer Gola">
+    
+    <!-- Open Graph / Meta Protocol -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fitness Studio | Elite Gym Gola Gokarannath">
+    <meta property="og:description" content="State-of-the-art training spaces, premium wooden steam recovery bath, and custom nutrition guides. Book your free-trail pass today!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80">
+    <meta property="og:url" content="https://gola-fitness-studio.com">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- CSS Inlines for layout spacing -->
+    <style>
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        section { padding: 90px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header span { color: var(--color-gold); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .section-header h2 { font-size: 2.5rem; }
+        
+        /* Hero Section Styling overrides */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat; opacity: 0.45; filter: scale(1.02); z-index: 0; }
+        .hero-fade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--color-black) 0%, transparent 80%), linear-gradient(90deg, var(--color-black) 0%, transparent 30%, transparent 70%, var(--color-black) 100%); z-index: 1; }
+        .hero-content { position: relative; z-index: 10; max-width: 900px; padding: 20px; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { max-width: 650px; margin: 0 auto 35px; color: #d4d4d4; }
+        
+        /* Metrics ribbon */
+        .metrics-ribbon { padding: 40px 0; background: #070707; border-y: 1px solid #141414; }
+        .metric-item { text-align: center; }
+        .metric-number { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--color-gold); display: block; }
+        .metric-label { font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-gray-dark); text-transform: uppercase; letter-spacing: 0.1em; }
+        
+        /* Interactive slider container overrides */
+        .slider-wrapper { position: relative; width: 100%; max-width: 320px; aspect-ratio: 4/5; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid var(--color-stone); }
+        .slider-img { width: 100%; height: 100%; object-cover: cover; pointer-events: none; }
+        .after-wrap { position: absolute; inset: 0; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); pointer-events: none; }
+        .slider-drag-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 10; }
+        .drag-bar { position: absolute; top: 0; bottom: 0; width: 1px; background-color: var(--color-gold); left: 50%; pointer-events: none; }
+        .drag-handle { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; background: var(--color-gold); color: #000; font-weight: bold; display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 0.7rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        
+        /* FAQ Acc tags */
+        .faq-card { border: 1px solid #1a1a1a; margin-bottom: 12px; border-radius: 12px; overflow: hidden; background: #090909; transition: var(--transition-smooth); }
+        .faq-card-header { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+        .faq-card-body { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-size: 0.8rem; color: var(--color-gray); padding: 0 20px; }
+        .faq-card.active .faq-card-body { padding: 0 20px 20px 20px; border-t: 1px solid rgba(255,255,255,0.02); }
+        
+        /* BMI cards overrides */
+        .bmi-box { padding: 30px; background: #0d0d0d; border: 1px solid var(--color-stone); border-radius: 12px; }
+        .bmi-result-box { margin-top: 25px; padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); display: none; }
+        .bmi-green { background: rgba(74, 222, 128, 0.05); border-color: rgba(74, 222, 128, 0.15); }
+        .bmi-blue { background: rgba(56, 189, 248, 0.05); border-color: rgba(56, 189, 248, 0.15); }
+        .bmi-yellow { background: rgba(251, 191, 36, 0.05); border-color: rgba(251, 191, 36, 0.15); }
+        .bmi-red { background: rgba(248, 113, 113, 0.05); border-color: rgba(248, 113, 113, 0.15); }
+        
+        /* Map frame and elements */
+        .map-frame { border-radius: 16px; overflow: hidden; height: 100%; min-height: 300px; border: 1px solid var(--color-stone); }
+    </style>
+
+    <!-- Schema Local Business Data definitions -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ExerciseGym",
+      "name": "Fitness Studio",
+      "image": "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Trilok Giri, Mandir Road, Near The Lords Restaurant, In front of Sexena Recharge Center",
+        "addressLocality": "Gola Gokaran Nath",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "262802",
+        "addressCountry": "IN"
+      },
+      "telephone": "+919876543210",
+      "ratingValue": "4.9",
+      "reviewCount": "44",
+      "priceRange": "$$"
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="progress-container">
+        <div class="progress-bar" id="scroll-progress"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">
+                    <h4>FITNESS</h4>
+                    <span>Studio</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="membership.html">Plans</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="#trial" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.72rem;">Book Trial</a>
+            <button class="menu-trigger" id="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-panel" id="mobile-nav-panel">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="membership.html">Pricing plans</a>
+        <a href="trainers.html">Fitness Coaches</a>
+        <a href="gallery.html">Photo gallery</a>
+        <a href="blog.html">Articles Journal</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- 1. HERO BANNER -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-fade"></div>
+        <div class="hero-content scroll-reveal anim-up">
+            <div style="background: rgba(18,18,18,0.8); border: 1px solid rgba(193,143,47,0.2); padding: 8px 16px; border-radius: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 25px;">
+                <span style="color: #fca5a5; font-size: 0.7rem;">★ ★ ★ ★ ★</span>
+                <span style="font-family: var(--font-mono); font-size: 0.62rem; font-weight:600; color: rgba(255,255,255,0.7);">⭐ 4.9 Rating (44+ Google reviews)</span>
+            </div>
+            <h1>Transform Your <span class="text-gradient">Body</span>,<br>Transform Your <span class="text-gradient">Life</span></h1>
+            <p>Develop raw composite muscular strength, reverse severe posture stress, and condition your heart. Train in Gola Gokaran Nath's premier luxury wellness landmark today.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="membership.html" class="btn btn-primary">Join Membership</a>
+                <a href="#trial" class="btn btn-secondary">Get Free Trial Pass</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS RIBBON UTILITY -->
+    <div class="metrics-ribbon">
+        <div class="container grid-4">
+            <div class="metric-item scroll-reveal anim-zoom">
+                <span class="metric-number">1000+</span>
+                <span class="metric-label">Active Members</span>
+            </div>
+            <div class="metric-item scroll-reveal anim-zoom" style="animation-delay: 0.1s;">
+                <span class="metric-number">4.9/5</span>
+                <span class="metric-label">Google Rating</span>
+            </div>
+            <div class="metric-item scroll-reveal anim-zoom" style="animation-delay: 0.2s;">
+                <span class="metric-number">8+ Gym Coaches</span>
+                <span class="metric-label">Certified Experts</span>
+            </div>
+            <div class="metric-item scroll-reveal anim-zoom" style="animation-delay: 0.3s;">
+                <span class="metric-number">10+ Years</span>
+                <span class="metric-label">Fitness Experience</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. QUICK ABOUT -->
+    <section class="container" style="scroll-margin-top: 80px;">
+        <div class="grid-2 items-center">
+            <div class="scroll-reveal anim-left">
+                <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=600" alt="Training inside Fitness Studio" style="width: 100%; border-radius: 16px; border: 1px solid var(--color-stone);">
+            </div>
+            <div class="scroll-reveal anim-right flex flex-col justify-center">
+                <span style="color: var(--color-gold); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; display: block;">Luxury Gym Standard</span>
+                <h2 style="margin-bottom: 25px;">FITNESS STUDIO GOLA</h2>
+                <p style="margin-bottom: 20px;">Fitness Studio, situated on Mandir Road, Gola, represents the finest standard in strength building and physique development, with state of the art wooden steam bathing recovery and premium lockers.</p>
+                <p style="margin-bottom: 30px;">We possess dedicated secure slots for female fitness enthusiasts under the safe guidance of Pooja Saxena, certified with women-specific conditioning protocols.</p>
+                <a href="about.html" class="btn btn-secondary" style="width: fit-content;">Read Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PHOTO TRANSFORMATIONS COMPARATIVE SLIDER -->
+    <section style="background-color: #070707; border-y: 1px solid #141414;">
+        <div class="container">
+            <div class="section-header scroll-reveal anim-fade">
+                <span>Proven Biometric Success</span>
+                <h2>MEMBER RECONSTRUCTIONS</h2>
+            </div>
+
+            <div class="premium-card scroll-reveal anim-up" style="max-w: 800px; padding: 40px; margin: 0 auto;">
+                <div class="grid-2 items-center">
+                    <div>
+                        <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                            <button class="btn btn-secondary story-tab-btn active" data-story="story-1" style="padding: 6px 12px; font-size: 0.65rem; border-radius: 20px;">Story 1</button>
+                            <button class="btn btn-secondary story-tab-btn" data-story="story-2" style="padding: 6px 12px; font-size: 0.65rem; border-radius: 20px;">Story 2</button>
+                        </div>
+                        <h3 id="trans-client-name" style="font-size: 1.5rem; margin-bottom: 6px;">Prashant Gupta</h3>
+                        <span id="trans-client-meta" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-gold); display: block; margin-bottom: 20px;">Age: 28 • Duration: 6 Months</span>
+                        
+                        <div style="border-y: 1px dashed var(--color-stone); padding: 15px 0; margin-bottom: 20px; display: flex; justify-content: space-between;">
+                            <div>
+                                <span style="font-size:0.6rem; color: var(--color-gray-dark); text-transform: uppercase; display: block;">STARTING POINT</span>
+                                <span id="trans-start-weight" style="font-weight: 700; font-size: 0.82rem; color: #a3a3a3;">84 kg (31% Body Fat)</span>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size:0.6rem; color: var(--color-gray-dark); text-transform: uppercase; display: block;">RESULT</span>
+                                <span id="trans-end-weight" style="font-weight: 700; font-size: 0.82rem; color: var(--color-gold-light);">71 kg (13% Body Fat)</span>
+                            </div>
+                        </div>
+
+                        <span style="font-size:0.6rem; color: var(--color-gold); font-family: var(--font-mono); text-transform: uppercase; display: block; margin-bottom: 4px;">Target Profile</span>
+                        <p id="trans-card-strategy" style="font-weight: 600; color:#fff; font-size: 0.78rem; margin-bottom: 12px;">Lean Muscle Reconstruction</p>
+                        <p id="trans-quote-text" style="font-size: 0.8rem; font-style: italic; color: #a3a3a3;">"Under Vikram's progressive overloading gym lift formula, Prashant dropped visceral fat stomach weight."</p>
+                    </div>
+
+                    <div>
+                        <!-- Interactive Slider Box -->
+                        <div class="slider-wrapper">
+                            <img id="trans-before-img" class="slider-img" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=400&blur=2" alt="Before Image">
+                            <div id="after-img-wrap" class="after-wrap">
+                                <img id="trans-after-img" class="slider-img" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=400" alt="After Image">
+                            </div>
+                            <!-- Handle -->
+                            <div class="drag-bar" id="divider-handle-bar">
+                                <div class="drag-handle">↔</div>
+                            </div>
+                            <input type="range" class="slider-drag-input" id="transformation-divider" min="0" max="100" value="50">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GUEST FREE TRIAL PASS SECTION -->
+    <section id="trial" style="position: relative; overflow: hidden;">
+        <div style="position: absolute; inset:0; background: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat; opacity: 0.15; z-index:0;"></div>
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="grid-2 gap-12">
+                <div class="scroll-reveal anim-left flex flex-col justify-center">
+                    <span style="color: var(--color-gold); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; display: block;">No Commitments Required</span>
+                    <h2 style="font-size: 3rem; margin-bottom: 25px;">BOOK A 1-DAY ALL ACCESS FREE TRIAL</h2>
+                    <p style="margin-bottom: 30px;">Activate guest access to weights floors, incline cardios tracks, the dynamic boxing CrossFit rig, and professional body assessments.</p>
+                    <div style="display: flex; gap: 20px; font-size: 0.72rem; text-transform: uppercase; font-family: var(--font-display); font-weight: 700; color: #fff;">
+                        <span>✔ 1 Bio-composition assessment</span>
+                        <span>✔ AC cardio systems</span>
+                    </div>
+                </div>
+
+                <div class="premium-card scroll-reveal anim-right" style="padding: 40px; background-color: #0c0c0c;">
+                    <h3 style="margin-bottom: 25px; font-size: 1.25rem;">Active PASS REGISTRATION</h3>
+                    <div id="trial-success-banner" style="display: none; padding: 20px; border-radius: 10px; background: rgba(74,222,128,0.1); margin-bottom: 15px;"></div>
+                    <form id="static-trial-form" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="text" id="trial-name" required placeholder="Full Name" style="background: var(--color-black); border: 1px solid var(--color-stone); font-size: 0.75rem; padding: 14px; border-radius: 8px; color: #fff; width:100%; outline: none;" onfocus="this.style.borderColor='var(--color-gold)'">
+                        <div style="display: flex; gap: 15px;">
+                            <input type="tel" id="trial-phone" required placeholder="Phone Number" style="background: var(--color-black); border: 1px solid var(--color-stone); font-size: 0.75rem; padding: 14px; border-radius: 8px; color: #fff; width:100%; outline: none;">
+                            <input type="email" id="trial-email" placeholder="Email (Optional)" style="background: var(--color-black); border: 1px solid var(--color-stone); font-size: 0.75rem; padding: 14px; border-radius: 8px; color: #fff; width:100%; outline: none;">
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <select id="trial-goal" style="background: var(--color-black); border: 1px solid var(--color-stone); font-size: 0.75rem; padding: 14px; border-radius: 8px; color: #a3a3a3; width:100%; outline: none;">
+                                <option>Muscle Gain</option>
+                                <option>Fat Loss</option>
+                                <option>CrossFit Athletics</option>
+                                <option>Zumba & Posture</option>
+                            </select>
+                            <select id="trial-timing" style="background: var(--color-black); border: 1px solid var(--color-stone); font-size: 0.75rem; padding: 14px; border-radius: 8px; color: #a3a3a3; width:100%; outline: none;">
+                                <option>Morning (5 AM - 8 AM)</option>
+                                <option>Ladies Slots (10 AM - 12:30 PM)</option>
+                                <option>Evening (5 PM - 8 PM)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Get Pass Code</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PHYSIOLOGY BMI CALCULATOR -->
+    <section class="container" style="scroll-margin-top: 80px;">
+        <div class="grid-2 gap-12 items-center">
+            <div class="scroll-reveal anim-left">
+                <span style="color: var(--color-gold); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; display: block;">Physiology metrics</span>
+                <h2 style="margin-bottom: 25px;">STUDIO BMI ANALYZER</h2>
+                <p style="margin-bottom: 20px;">Discovering your skeletal muscle fat index is important to ensure your exercises are biomechanically safe and customized appropriately to target adipose levels.</p>
+                <p style="margin-bottom: 30px;">Slide the live dynamic parameters to map your stature index instantly.</p>
+                <div style="display: flex; gap: 10px; font-weight: 700; font-family: var(--font-display); font-size: 0.65rem; color:#a3a3a3;">
+                    <span style="border: 1px solid var(--color-stone); padding: 8px; border-radius: 6px;">&lt; 18.5 Underweight</span>
+                    <span style="border: 1px solid var(--color-stone); padding: 8px; border-radius: 6px; color:#4ade80;">18.5-24.9 Healthy</span>
+                    <span style="border: 1px solid var(--color-stone); padding: 8px; border-radius: 6px; color:#fbbf24;">25-29.9 Overweight</span>
+                </div>
+            </div>
+
+            <div class="bmi-box scroll-reveal anim-right">
+                <div style="display: flex; gap: 8px; margin-bottom: 25px; justify-content: space-between;">
+                    <button class="btn btn-secondary gender-btn active" data-gender="male" style="font-size:0.75rem; padding: 10px 20px; border-radius: 8px; font-weight: 500; width:48%">♂ Male</button>
+                    <button class="btn btn-secondary gender-btn" data-gender="female" style="font-size:0.75rem; padding: 10px 20px; border-radius: 8px; font-weight: 500; width:48%">♀ Female</button>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-family: var(--font-mono); font-size: 0.62rem; color: var(--color-gray); text-transform: uppercase;">Height: <span id="height-value" style="color:#fff; font-weight:700;">170</span> cm</label>
+                    <input type="range" id="bmi-height" min="120" max="220" value="170" style="width:100%; height: 2px; background: #222; accent-color: var(--color-gold); cursor:pointer;">
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <label style="font-family: var(--font-mono); font-size: 0.62rem; color: var(--color-gray); text-transform: uppercase;">Weight: <span id="weight-value" style="color:#fff; font-weight:700;">70</span> kg</label>
+                    <input type="range" id="bmi-weight" min="30" max="150" value="70" style="width:100%; height: 2px; background: #222; accent-color: var(--color-gold); cursor:pointer;">
+                </div>
+
+                <button id="calculate-bmi-btn" class="btn btn-primary" style="width: 100%;">Calculate Body BMI</button>
+
+                <div id="bmi-result-card" class="bmi-result-box"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ACCORDION FAQ SECTION -->
+    <section style="background-color: #070707; border-y: 1px solid #141414;">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header scroll-reveal anim-fade">
+                <span>Frequently asked doubts</span>
+                <h2>GYM INTEL ACCORDION</h2>
+            </div>
+
+            <div class="scroll-reveal anim-up" style="display: flex; flex-direction: column; gap:10px;">
+                <div class="faq-card">
+                    <div class="faq-card-header">
+                        <span>What are the timing schedules of the Fitness Studio?</span>
+                        <span class="faq-card-arrow">▼</span>
+                    </div>
+                    <div class="faq-card-body">
+                        Our gym is open Monday through Saturday from 5:00 AM to 10:00 PM. On Sundays, we are open for recovery sessions and general workouts from 7:00 AM to 1:00 PM.
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <div class="faq-card-header">
+                        <span>Is there a custom separate slot and dedicated safe area for women?</span>
+                        <span class="faq-card-arrow">▼</span>
+                    </div>
+                    <div class="faq-card-body">
+                        Absolutely! We highly prioritize premium security and safety. We have dedicated women-only slots (10:00 AM to 12:30 PM and 4:00 PM to 5:30 PM) supervised by our certified female expert trainer, Pooja Saxena.
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <div class="faq-card-header">
+                        <span>Do you offer a completely free trial session?</span>
+                        <span class="faq-card-arrow">▼</span>
+                    </div>
+                    <div class="faq-card-body">
+                        Yes, we offer a dedicated 1-day All-Access Free Trial. You can register through our online trial booking, which grants you access to weights, cardio, and a free BMI assessment on your first day.
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <div class="faq-card-header">
+                        <span>Can I pause my membership if I have to travel out of Gola Gokarannath?</span>
+                        <span class="faq-card-arrow">▼</span>
+                    </div>
+                    <div class="faq-card-body">
+                        Yes! Membership freeze is available for up to 15 days on the 3-month plan and up to 45 days on our annual premium membership. Just inform the front desk via our priority support hotline before traveling.
+                    </div>
+                </div>
+
+                <div class="faq-card">
+                    <div class="faq-card-header">
+                        <span>Do I need to bring my own indoor shoes?</span>
+                        <span class="faq-card-arrow">▼</span>
+                    </div>
+                    <div class="faq-card-body">
+                        For hygienic and floor-safety reasons, all members must change into clean, dry indoor-only sports shoes upon entering. Street shoes worn outside are strictly forbidden inside the main workout arenas.
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="contact.html" class="btn btn-secondary" style="font-size:0.7rem; padding: 10px 20px;">View Full FAQ Manual</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT US OUTPOST & MAP -->
+    <section class="container" style="scroll-margin-top: 80px;">
+        <div class="grid-2 gap-12">
+            <div class="premium-card scroll-reveal anim-left" style="padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span style="color: var(--color-gold); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; display: block;">Locate and Coordinate</span>
+                    <h2 style="margin-bottom: 25px;">FITNESS RECEPTIONS</h2>
+                    <div style="display: flex; flex-direction: column; gap: 20px; font-size: 0.78rem;">
+                        <p><strong>📍 Studio Address:</strong><br>Trilok Giri, Mandir Road, Near The Lords Restaurant, In front of Sexena Recharge Center, Gola Gokaran Nath, Uttar Pradesh 262802</p>
+                        <p><strong>📞 Support Hotline:</strong><br>+91 98765 43210</p>
+                        <p><strong>✉ Electronic Mail:</strong><br>inquire@fitness-studio.com</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <a href="https://wa.me/919876543210" target="_blank" class="btn btn-primary" style="flex:1; padding: 10px 15px; font-size:0.7rem;">WhatsApp Us</a>
+                    <a href="tel:+919876543210" class="btn btn-secondary" style="flex:1; padding: 10px 15px; font-size:0.7rem;">Call instantly</a>
+                </div>
+            </div>
+
+            <div class="scroll-reveal anim-right">
+                <div class="map-frame">
+                    <iframe title="Static Location Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.3496030994344!2d80.27419137617937!3d28.07593257597143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399f57c6b44ab2cf%3A0xc6cb5a64b9b4f00!2sGola%20Gokaran%20Nath%2C%20Uttar%20Pradesh%20262802!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #030303; border-t: 1px solid #1a1a1a; padding: 80px 0 40px 0;">
+        <div class="container grid-4" style="gap:40px; margin-bottom: 50px;">
+            <div>
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon">FS</div>
+                    <div class="logo-text">
+                        <h4>FITNESS</h4>
+                        <span>Studio</span>
+                    </div>
+                </a>
+                <p style="font-size: 0.72rem; line-height: 1.6; margin-bottom: 20px;">The ultimate physical fitness and strength rehabilitation center in Trilok Giri, Mandir Road, Gola Gokaran Nath, UP.</p>
+                <span id="news-success-marker" style="display: none;"></span>
+            </div>
+
+            <div>
+                <h4 style="font-size:0.8rem; margin-bottom: 20px; color: var(--color-gold);">Gym Hub</h4>
+                <div style="display: flex; flex-direction: column; gap:10px; font-size:0.75rem; color: var(--color-gray);">
+                    <a href="about.html">About Center</a>
+                    <a href="facilities.html">Facilities Grid</a>
+                    <a href="membership.html">Membership price Cards</a>
+                    <a href="trainers.html">Expert Coaches</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="font-size:0.8rem; margin-bottom: 20px; color: var(--color-gold);">Support</h4>
+                <div style="display: flex; flex-direction: column; gap:10px; font-size:0.75rem; color: var(--color-gray);">
+                    <a href="contact.html">Locates map</a>
+                    <a href="blog.html">Fitness journal articles</a>
+                    <span style="opacity: 0.5;">Privacy terms</span>
+                    <span style="opacity: 0.5;">Postures manual</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="font-size:0.8rem; margin-bottom: 20px; color: var(--color-gold);">Newsletter</h4>
+                <p style="font-size: 0.72rem; margin-bottom: 15px;">Subscribe to get organic meal charts directly in your inbox.</p>
+                <form id="static-newsletter-form" style="display: flex; gap: 5px;">
+                    <input type="email" required placeholder="name@email.com" style="background:#0c0c0c; border: 1px solid var(--color-stone); font-size: 0.7rem; padding: 10px; border-radius: 6px; color:#fff; width: 68%;">
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 14px; font-size: 0.65rem; border-radius: 6px;">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Motivational Editorial Banner -->
+        <div class="container" style="margin-bottom: 40px; border-top: 1px solid rgba(0,0,0,0.15); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 25px 0;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.25em; font-size: 0.75rem; color: #121212 !important;">
+                <span>• DISCIPLINE</span>
+                <span>• DETERMINATION</span>
+                <span>• POWER</span>
+                <span>• RE-BALANCE</span>
+                <span>• INTENSITY</span>
+            </div>
+        </div>
+
+        <div class="container" style="border-top: 1px solid rgba(0,0,0,0.15); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--color-gray-dark);">
+            <span>© 2026 Fitness Studio Gola Gokaran Nath. All rights reserved explicitly.</span>
+            <span style="font-family: var(--font-mono);">PIN Code 262802 UP</span>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Widget -->
+    <a href="https://wa.me/919876543210" target="_blank" class="floating-whatsapp" title="WhatsApp Instant Inquiry">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.731-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.528 2.016 14.1 1.002 12.009 1.002c-5.437 0-9.863 4.373-9.867 9.801-.001 1.73.475 3.424 1.378 4.9l-.369 1.348-.13.473 1.343-.365 1.282-.349zm12.512-4.14c-.161-.264-.593-.422-1.258-.752-.664-.33-3.922-1.938-4.529-2.158-.607-.22-1.05-.33-1.493.33-.443.66-1.716 2.158-2.103 2.6-.388.44-.775.495-1.439.165-.664-.33-2.798-1.031-5.328-3.292-1.968-1.758-3.297-3.927-3.684-4.588-.388-.66-.041-1.018.291-1.347.299-.297.664-.772.996-1.157.331-.385.441-.66.663-1.1.222-.44.111-.825-.055-1.157-.166-.33-1.493-3.602-2.047-4.931-.54-1.3-.13-1.117-.234-1.117-.384-.017-.775-.017-1.107-.017-.333 0-.886.124-1.348.619-.462.495-1.772 1.732-1.772 4.221 0 2.489 1.828 4.894 2.083 5.234.254.339 3.6 5.501 8.72 7.711 1.218.525 2.17.84 2.915 1.076 1.225.39 2.343.335 3.224.203.983-.147 3.023-1.238 3.447-2.435.423-1.197.423-2.223.296-2.435z"/></svg>
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/bmi.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>

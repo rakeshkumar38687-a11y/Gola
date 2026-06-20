@@ -1,0 +1,122 @@
+/* ==========================================================================
+   FITNESS STUDIO - RESPONSIVE STYLES (HOSTINGER COMPATIBLE)
+   ========================================================================== */
+
+/* Medium Devices (Tablets, 768px - 991px) */
+@media (max-width: 991px) {
+  .nav-links {
+    display: none; /* Collapsed under mobile drawer */
+  }
+
+  .menu-trigger {
+    display: block;
+    margin-left: auto;
+  }
+
+  /* Structural Columns Adjustments */
+  .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .hero h1 {
+    font-size: 3rem !important;
+  }
+
+  /* Padding margins density reducing */
+  section {
+    padding: 60px 0 !important;
+  }
+}
+
+/* Small Devices (Mobile Phones, up to 767px) */
+@media (max-width: 767px) {
+  .grid-3, .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem !important;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 0.8rem !important;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  /* Responsive Metric blocks margins */
+  .metrics-ribbon .container {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* Lightbox elements density sizing */
+  .lightbox img {
+    max-width: 95vw !important;
+  }
+
+  .about-badge-sticker {
+    display: none !important;
+  }
+}
+
+/* Ultra Small Devices (Small Phones, up to 480px) */
+@media (max-width: 480px) {
+  .metrics-ribbon .container {
+    grid-template-columns: 1fr !important;
+  }
+
+  .header .btn {
+    display: none !important; /* Hide trial button to preserve clean header space */
+  }
+}
+
+/* Mobile Nav Drawer Activation classes */
+.mobile-nav-panel {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background-color: #050505;
+  border-b: 1px solid var(--color-stone);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 101;
+  transform: translateY(-120%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.mobile-nav-panel.open {
+  transform: translateY(0);
+}
+
+.mobile-nav-panel a {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-gray);
+  padding-bottom: 10px;
+  border-b: 1px solid rgba(255,255,255,0.05);
+  width: 100%;
+  text-align: center;
+}
+
+.mobile-nav-panel a:hover {
+  color: var(--color-gold-light);
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Fitness Studio Gola</title>
+    <meta name="description" content="View actual photos of Fitness Studio on Mandir Road, Gola. Inspect cardio platforms, heavy dumbbells sets, separate ladies slot environments.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        section { padding: 90px 0; }
+        .inner-banner { padding: 120px 0 60px 0; bg-color: #070707; text-align: center; border-b: 1px solid #141414; }
+        .inner-banner h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        
+        .gallery-filter-btn { padding: 8px 16px; border-radius: 20px; font-size:0.7rem; font-family:var(--font-mono); font-weight:600; cursor:pointer; }
+        .gallery-filter-btn.active { background: rgba(193,143,47,0.1); border-color: var(--color-gold); color: var(--color-gold-light); }
+        .gallery-card { aspect-ratio: 4/3; overflow:hidden; border-radius: 12px; border:1px solid #141414; cursor:pointer; }
+        .gallery-card img { width:100%; height:100%; object-fit:cover; filter: grayscale(1); opacity:0.8; transition: var(--transition-smooth); }
+        .gallery-card:hover img { filter: grayscale(0); opacity:1; transform:scale(1.05); }
+        
+        /* Lightbox Layout overlay */
+        .lightbox-overlay { position: fixed; inset:0; background: rgba(0,0,0,0.92); z-index:9000; display:none; align-items:center; justify-content:center; padding: 20px; }
+        .lightbox-content { relative: true; max-width: 900px; max-height:85vh; border-radius:12px; overflow:hidden; border:1px solid var(--color-stone); }
+        .lightbox-close { position:absolute; top:25px; right:25px; background: rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1); color:#fff; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">FS</div>
+                <div class="logo-text">
+                    <h4>FITNESS</h4>
+                    <span>Studio</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="membership.html">Plans</a>
+                <a href="trainers.html">Trainers</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="index.html#trial" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.72rem;">Book Trial</a>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="inner-banner">
+        <div class="container">
+            <h1>ATHLETIC <span class="text-gradient">GALLERY</span></h1>
+            <p style="color: var(--color-gray); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;">OUR GENUINE INTERIOR LAYOUTS</p>
+        </div>
+    </div>
+
+    <!-- Gallery section -->
+    <section class="container">
+        <!-- Filters block -->
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom: 45px;">
+            <button class="btn btn-secondary gallery-filter-btn active" data-category="all">All Photos</button>
+            <button class="btn btn-secondary gallery-filter-btn" data-category="interior">Gym Interior</button>
+            <button class="btn btn-secondary gallery-filter-btn" data-category="weights">Strength Spot</button>
+            <button class="btn btn-secondary gallery-filter-btn" data-category="cardio">Cardio track</button>
+            <button class="btn btn-secondary gallery-filter-btn" data-category="crossfit">CrossFit Rig</button>
+            <button class="btn btn-secondary gallery-filter-btn" data-category="members">Members Batch</button>
+        </div>
+
+        <div class="grid-4" id="gallery-grid">
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="weights">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=500" alt="Weights Setup">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="cardio" style="animation-delay:0.1s;">
+                <img src="https://images.unsplash.com/photo-1578762560072-0c694191527c?auto=format&fit=crop&q=80&w=500" alt="Cardio Zone">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="weights" style="animation-delay:0.2s;">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=500" alt="Compound lifting Area">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="crossfit" style="animation-delay:0.3s;">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=500" alt="High speed CrossFit Zone">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="interior">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=600" alt="Gym Dynamic Indoor Layout">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="members" style="animation-delay:0.1s;">
+                <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&q=80&w=500" alt="Female slots training">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="crossfit" style="animation-delay:0.2s;">
+                <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=500" alt="Battle Rope setup">
+            </div>
+            <div class="gallery-card scroll-reveal anim-zoom" data-category="members" style="animation-delay:0.3s;">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=500" alt="Zumba batch floor">
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen lightbox -->
+    <div class="lightbox-overlay" id="gallery-lightbox">
+        <button class="lightbox-close" id="lightbox-close-btn">✖</button>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="Gym image preview detail" style="width:100%; height:auto; display:block;">
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #030303; border-t: 1px solid #1a1a1a; padding: 60px 0 30px 0; margin-top: 100px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--color-gray-dark);">
+            <span>© 2026 Fitness Studio Gola. All Rights Reserved.</span>
+            <a href="index.html" style="color: var(--color-gold);">Back to Homepage Hub</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>
